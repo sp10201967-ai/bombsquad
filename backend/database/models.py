@@ -55,7 +55,7 @@ class SatelliteImage(Base):
     timestamp = Column(DateTime, default=datetime.utcnow, index=True, nullable=False)
     image_url = Column(Text, nullable=False)
     crop_health_score = Column(Float, nullable=True)
-    metadata = Column(JSON, nullable=True)
+    image_metadata = Column(JSON, nullable=True)
 
 
 class CropConfig(Base):

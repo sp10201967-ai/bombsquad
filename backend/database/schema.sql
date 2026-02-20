@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS sensor_readings (
     sensor_id VARCHAR(64) NOT NULL,
     value DOUBLE PRECISION NOT NULL,
     location VARCHAR(128),
-    extra JSONB
+    extra JSON
 );
 
 CREATE INDEX IF NOT EXISTS idx_sensor_readings_timestamp
@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS weather_data (
     temperature_c DOUBLE PRECISION,
     humidity_pct DOUBLE PRECISION,
     precipitation_prob DOUBLE PRECISION,
-    raw JSONB
+    raw JSON
 );
 
 CREATE INDEX IF NOT EXISTS idx_weather_data_timestamp
@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS satellite_images (
     timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     image_url TEXT NOT NULL,
     crop_health_score DOUBLE PRECISION,
-    metadata JSONB
+    image_metadata JSON
 );
 
 CREATE INDEX IF NOT EXISTS idx_satellite_images_timestamp
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS crop_config (
     growth_stage VARCHAR(32) NOT NULL,
     moisture_threshold DOUBLE PRECISION NOT NULL,
     water_level_threshold DOUBLE PRECISION NOT NULL,
-    config_json JSONB
+    config_json JSON
 );
 
 CREATE TABLE IF NOT EXISTS alerts (
