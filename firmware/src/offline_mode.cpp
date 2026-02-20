@@ -28,9 +28,11 @@ static void storeSummary(const SensorReadings &r) {
   PackedSummary p{r.timestampMs, avgSoil, static_cast<uint8_t>(r.tankLevelLow), static_cast<uint8_t>(r.fieldWaterlogged)};
 
   uint16_t idx = prefs.getUShort(KEY_INDEX, 0);
-  size_t offset = sizeof(PackedSummary) * (idx % BUFFER_SIZE);
+  // Create a unique key for each record slot (e.g., "rec0", "rec1", ...)
+  char key[16];
+  snprintf(key, sizeof(key), "rec%u", idx % BUFFER_SIZE);
 
-  prefs.putBytes(String("rec").c_str() + offset, &p, sizeof(PackedSummary));
+  prefs.putBytes(key, &p, sizeof(PackedSummary));
   prefs.putUShort(KEY_INDEX, static_cast<uint16_t>((idx + 1U) % BUFFER_SIZE));
 }
 
