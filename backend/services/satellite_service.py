@@ -41,7 +41,7 @@ async def fetch_latest_satellite_image(db: Session) -> Optional[SatelliteImage]:
         timestamp=datetime.utcnow(),
         image_url=image_url,
         crop_health_score=crop_health_score,
-        metadata=data,
+        image_metadata=data,
     )
     db.add(row)
     db.commit()

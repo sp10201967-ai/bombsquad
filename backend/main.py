@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from backend.api.routes import router as api_router
 from backend.config import get_settings
@@ -24,13 +25,15 @@ def create_app() -> FastAPI:
 
     app.include_router(api_router)
 
-    @app.on_event("startup")
-    def _startup():
-        start_mqtt_loop()
-
     @app.get("/health")
     async def health():
         return {"status": "ok"}
+
+    app.mount("/", StaticFiles(directory="web", html=True), name="web")
+
+    @app.on_event("startup")
+    def _startup():
+        start_mqtt_loop()
 
     return app
 
