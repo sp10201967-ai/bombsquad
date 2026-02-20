@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Irrigation Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Smart Irrigation System</h1>
+    <div id="status-indicators">
+      <span id="backend-status" class="status-dot status-unknown">Backend</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card wide">
+      <h2>Live Sensor Overview</h2>
+      <div class="sensor-grid">
+        <div class="sensor-card">
+          <h3>Soil Moisture</h3>
+          <p>Zone 1: <span id="soil1-val">-</span></p>
+          <p>Zone 2: <span id="soil2-val">-</span></p>
+          <p>Zone 3: <span id="soil3-val">-</span></p>
+          <p>Zone 4: <span id="soil4-val">-</span></p>
+        </div>
+        <div class="sensor-card">
+          <h3>Environment</h3>
+          <p>Temperature: <span id="temp-val">-</span> °C</p>
+          <p>Humidity: <span id="hum-val">-</span> %</p>
+        </div>
+        <div class="sensor-card">
+          <h3>Water Levels</h3>
+          <p>Tank: <span id="tank-val">-</span></p>
+          <p>Field: <span id="field-val">-</span></p>
+        </div>
+        <div class="sensor-card">
+          <h3>Crop Health</h3>
+          <p>Score: <span id="health-score">-</span></p>
+          <p>Avg Soil: <span id="health-soil">-</span></p>
+          <p>Avg Temp: <span id="health-temp">-</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Soil & Temperature History</h2>
+      <canvas id="soil-chart" height="160"></canvas>
+      <canvas id="temp-chart" height="120"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Weather & Forecast</h2>
+      <div id="weather-current">
+        <p>Temperature: <span id="w-temp">-</span> °C</p>
+        <p>Humidity: <span id="w-hum">-</span> %</p>
+        <p>Rain Probability: <span id="w-pop">-</span> %</p>
+      </div>
+      <pre id="weather-forecast" class="forecast-pre"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Manual Pump Control</h2>
+      <div class="pump-grid">
+        <div class="pump-card">
+          <span>Pump 1</span>
+          <button onclick="Controls.setPump(1,true)">ON</button>
+          <button onclick="Controls.setPump(1,false)">OFF</button>
+        </div>
+        <div class="pump-card">
+          <span>Pump 2</span>
+          <button onclick="Controls.setPump(2,true)">ON</button>
+          <button onclick="Controls.setPump(2,false)">OFF</button>
+        </div>
+        <div class="pump-card">
+          <span>Pump 3</span>
+          <button onclick="Controls.setPump(3,true)">ON</button>
+          <button onclick="Controls.setPump(3,false)">OFF</button>
+        </div>
+        <div class="pump-card">
+          <span>Pump 4</span>
+          <button onclick="Controls.setPump(4,true)">ON</button>
+          <button onclick="Controls.setPump(4,false)">OFF</button>
+        </div>
+      </div>
+      <p class="hint">Manual commands override AI decisions temporarily; logic can enforce limits server-side.</p>
+    </section>
+
+    <section class="card">
+      <h2>Crop Configuration</h2>
+      <form id="crop-config-form">
+        <label>
+          Crop Type
+          <input name="crop_type" placeholder="e.g. Wheat" required />
+        </label>
+        <label>
+          Soil Type
+          <select name="soil_type">
+            <option value="sandy">Sandy</option>
+            <option value="loam" selected>Loam</option>
+            <option value="clay">Clay</option>
+          </select>
+        </label>
+        <label>
+          Growth Stage
+          <select name="growth_stage">
+            <option value="seedling">Seedling</option>
+            <option value="vegetative" selected>Vegetative</option>
+            <option value="flowering">Flowering</option>
+            <option value="mature">Mature</option>
+          </select>
+        </label>
+        <label>
+          Moisture Threshold (raw ADC)
+          <input name="moisture_threshold" type="number" value="2000" required />
+        </label>
+        <label>
+          Water Level Threshold
+          <input name="water_level_threshold" type="number" value="0.0" step="0.1" required />
+        </label>
+        <button type="submit">Save Configuration</button>
+      </form>
+      <div id="crop-config-status" class="status-text"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Alerts & Notifications</h2>
+      <ul id="alerts-list" class="alerts-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

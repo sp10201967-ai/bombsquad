@@ -1,0 +1,245 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.6rem;
+  background: linear-gradient(90deg, #1e293b, #0f172a);
+  border-bottom: 1px solid #1f2937;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.card {
+  background: radial-gradient(circle at top left, #1f2937, #020617);
+  border-radius: 0.75rem;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.card.wide {
+  grid-column: 1 / -1;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.sensor-card {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(75, 85, 99, 0.6);
+}
+
+.sensor-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  color: #e5e7eb;
+}
+
+.sensor-card p {
+  margin: 0.1rem 0;
+  font-size: 0.85rem;
+  color: #cbd5f5;
+}
+
+.pump-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.pump-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(55, 65, 81, 0.8);
+}
+
+.pump-card span {
+  font-size: 0.9rem;
+}
+
+button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #0f172a;
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+button[type="submit"] {
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.secondary {
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: #e5e7eb;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+input,
+select {
+  background: #020617;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  padding: 0.3rem 0.55rem;
+  color: #e5e7eb;
+  font-size: 0.85rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.7);
+}
+
+.status-text {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #a5b4fc;
+}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(75, 85, 99, 0.9);
+}
+
+.status-dot::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #6b7280;
+}
+
+.status-ok::before {
+  background: #22c55e;
+}
+
+.status-error::before {
+  background: #ef4444;
+}
+
+.status-unknown::before {
+  background: #6b7280;
+}
+
+.alerts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.alerts-list li {
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.35rem;
+  margin-bottom: 0.3rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  font-size: 0.8rem;
+}
+
+.alerts-list li span.severity {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-right: 0.4rem;
+}
+
+.alerts-list li.severity-warning {
+  border-color: #f97316;
+}
+
+.alerts-list li.severity-error {
+  border-color: #f97373;
+}
+
+.forecast-pre {
+  margin-top: 0.5rem;
+  max-height: 200px;
+  overflow: auto;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 640px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

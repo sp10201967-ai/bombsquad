@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Node / web
+node_modules/
+dist/
+build/
+*.log
+
+# IDE / editor
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+*~
+
+# PlatformIO / Arduino
+.pio/
+.arduinoIDE/
+*.hex
+*.elf
+
+# OS / misc
+Thumbs.db
+.DS_Store
+*.log
+*.tmp
+
+# Database
+*.db
+*.sqlite
+
+# Environment variables
+.env
+.env.local
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.dylib
